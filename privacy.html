@@ -12,9 +12,9 @@
 <main>
   <header class="brand"><a href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#15171b"/><g transform="translate(.64 .64) scale(.96)"><path d="M10.56 24.32V8h5.12a5.6 5.6 0 0 1 0 11.2h-5.12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22.4" cy="24.32" r="2.18" fill="#2fbf7a"/></g></svg><span>Pace</span></a></header>
   <h1>Privacy policy</h1>
-  <p class="meta">Effective 2 December 2026 · Pace for Android and iPhone, by Wiseloop</p>
+  <p class="meta">Effective 15 December 2026 · Pace for Android and iPhone, by Wiseloop</p>
 
-  <p><strong>In short:</strong> everything you put into Pace — bills, cards, loans, spending, statements, files — stays on your phone. Pace's server knows your username and your plan, and nothing about your money. We do not sell data, show ads, or use analytics.</p>
+  <p><strong>In short:</strong> everything you put into Pace — bills, cards, loans, spending, statements, files — stays on your phone. Pace's server knows your username and your plan, and nothing about your money. We do not sell data, show ads, or use analytics. If you turn it on, a statement Pace cannot read is sent to us masked, so we can fix reading it (section 3).</p>
 
   <h2>1. Who we are</h2>
   <p>Pace is made by <strong>Wiseloop</strong>, India ("we", "us"). For anything about this policy or your data, write to <a href="mailto:kpchetia@gmail.com">kpchetia@gmail.com</a>. That address is also our grievance contact under India's Digital Personal Data Protection Act, 2023.</p>
@@ -35,10 +35,12 @@
     <tr><td><strong>Your username</strong>, and a key derived from your password (never the password itself)</td><td>Pace's account server</td><td>Your account and plan. The server stores only a slow, salted hash of that key, so nobody — including us — can learn your password.</td></tr>
     <tr><td>Your <strong>backup key, sealed</strong>, and a check for each of your ten recovery codes (never the codes themselves)</td><td>Pace's account server</td><td>So a forgotten password can be reset with a recovery code and your backups still open. The key is locked so only your password or one of your codes opens it; nobody, including us, can open it or a backup.</td></tr>
     <tr><td>Your <strong>plan</strong> (trial or paid, until when); when the account was made and last signed in; the app version; sign-in sessions (stored as hashes)</td><td>Pace's account server</td><td>To know whether your plan is active and to keep you signed in.</td></tr>
+    <tr><td>For a plan bought in the iPhone app, the <strong>App Store's signed record of the purchase</strong>: which plan, the transaction's IDs, and when it was bought and ends</td><td>Pace's account server</td><td>To check with Apple's signature that the purchase is real and cover your account for it. It carries no card or bank details; we keep the plan, its end date and a hash of the transaction's ID, so one purchase covers one account.</td></tr>
     <tr><td>A <strong>push token</strong> for your phone, while you are signed in</td><td>Pace's account server; Google Firebase Cloud Messaging delivers the message, through Apple's push service on an iPhone</td><td>To send you messages from Pace (news about your plan or the app). Reminders do not use it: they are set on the phone.</td></tr>
     <tr><td>The app version, the platform (Android or iPhone) and its version</td><td>Pace's server, when Pace checks for an update (at most every six hours)</td><td>To offer updates. Nothing about you is sent.</td></tr>
     <tr><td>Nothing (a plain download)</td><td>Pace's server, for the card catalog</td><td>Public facts about credit cards: fees, rewards, benefits.</td></tr>
-    <tr><td><strong>Failure reports</strong>, only if you turn them on: the bank and card product, the problem, which checks failed, the statement's month, and version numbers</td><td>Pace's server</td><td>To fix statement reading. No name, number, amount or text from the statement.</td></tr>
+    <tr><td><strong>Failure reports</strong>, on unless you turn them off: the bank and card product, the problem, which checks failed, the statement's month, and version numbers</td><td>Pace's server</td><td>To fix statement reading. No name, number, amount or text from the statement.</td></tr>
+    <tr><td><strong>Unreadable statements, masked</strong>, only if you turn it on: a statement Pace could not read, as its layout — where each word sits on the page, the bank's own labels and the dates — with every name, address, card or reference number, merchant and other word replaced by random letters and digits, and every amount multiplied by one random number, all on your phone first. Never the PDF.</td><td>Pace's server</td><td>To fix reading that kind of statement. Pace then reads yours again on your phone.</td></tr>
   </table>
   <p>Pace's server keeps <strong>no IP address</strong> and writes no access log. Requests reach it through Cloudflare's network, which, like any network, handles your IP address to deliver them.</p>
   <p>We collect no contacts, location, call logs, SMS, browsing history, advertising ID or device identifiers beyond the push token above.</p>
@@ -62,7 +64,7 @@
   </ul>
 
   <h2>6. Payments</h2>
-  <p>Pace records money; it never moves it. Scan &amp; pay hands a UPI payment link to the UPI app you choose, which handles the payment; Pace sees only whether that app says it succeeded (on an iPhone, UPI apps say nothing back, so Pace asks you). Paid plans, when offered, are charged by Google Play or the App Store; we receive only proof of purchase, never your card or bank details.</p>
+  <p>Pace records money; it never moves it. Scan &amp; pay hands a UPI payment link to the UPI app you choose, which handles the payment; Pace sees only whether that app says it succeeded (on an iPhone, UPI apps say nothing back, so Pace asks you). Paid plans are charged by the App Store on an iPhone (and by Google Play, when offered there); we receive only the store's signed proof of purchase, never your card or bank details.</p>
 
   <h2>7. Backups</h2>
   <p>A backup is a file you make and keep wherever you choose. It is encrypted with your account's backup key, which only your password or one of your recovery codes opens; we never receive the file and cannot open it. It restores only on a phone signed in to the same account, and it keeps opening after you change or reset your password.</p>
@@ -76,6 +78,7 @@
     <li>Sign-in sessions: ended when you sign out, or after a year unused.</li>
     <li>Snapshots of the account database, kept to undo administrative mistakes: the 60 most recent; an account deleted after a snapshot leaves it as newer ones replace it.</li>
     <li>Failure reports: as long as they help fix statement reading. They identify no one, and we delete them when they no longer do.</li>
+    <li>Masked statements: until reading them is fixed, and never more than 90 days.</li>
   </ul>
 
   <h2>10. Your rights and choices</h2>
@@ -83,7 +86,7 @@
     <li><strong>Delete your account</strong> at any time: in Pace (Settings › Account › Delete account), on the <a href="delete-account.html">web</a>, or by email. It erases your username, plan, sealed backup key, recovery-code checks, sessions and push tokens from our server.</li>
     <li><strong>Erase what is on your phone</strong>: uninstall Pace (on Android you can also clear its data in the phone's settings).</li>
     <li><strong>Access or correct</strong> what our server holds about you: Settings › Account shows all of it (your username and plan); write to us for anything else.</li>
-    <li>Turn failure reports off, disconnect Gmail, or turn notifications off, at any time.</li>
+    <li>Turn failure reports or masked statements off, disconnect Gmail, or turn notifications off, at any time.</li>
   </ul>
 
   <h2>11. Security</h2>
